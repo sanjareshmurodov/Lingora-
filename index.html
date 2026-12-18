@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F6FD" />
+  <title>Lingora — Ingliz, Rus va Nemis tillarini jonli o‘rganish platformasi</title>
+  <meta
+    name="description"
+    content="Lingora bilan Ingliz, Rus va Nemis tillarini 5 ta asosiy ko‘nikma va 60 soniyalik do‘stona bellashuvlar orqali tizimli o‘zlashtiring."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uz_UZ" />
+  <meta property="og:title" content="Lingora — Ingliz, Rus va Nemis tillarini jonli o‘rganing" />
+  <meta
+    property="og:description"
+    content="5 ta asosiy ko‘nikma (Lug‘at, Grammatika, O‘qish, Tinglash, Gapirish) va 60 soniyalik 1v1 do‘stona bellashuvlar."
+  />
+  <meta property="og:image" content="./og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="./" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Lingora",
+      "url": "./",
+      "inLanguage": "uz",
+      "description": "Lingora bilan Ingliz, Rus va Nemis tillarini 5 ta asosiy ko‘nikma va 60 soniyalik bellashuvlar orqali tizimli o‘zlashtiring."
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="splash-locked">
+  <!-- Cinematic Splash Split-Reveal Overlay -->
+  <div id="splashOverlay" class="splash-overlay" role="dialog" aria-label="Lingora kirish animatsiyasi" aria-hidden="false">
+    <div class="splash-backdrop" aria-hidden="true"></div>
+
+    <div class="splash-curtain splash-curtain-left" aria-hidden="true">
+      <div class="splash-split-half splash-split-left">
+        <span class="splash-split-word">Til</span>
+      </div>
+    </div>
+
+    <div class="splash-curtain splash-curtain-right" aria-hidden="true">
+      <div class="splash-split-half splash-split-right">
+        <span class="splash-split-word accent">vera</span>
+      </div>
+    </div>
+
+    <div class="splash-stage" id="splashStage">
+      <!-- Orbiting 3 language dots (EN, RU, DE) -->
+      <div class="splash-orbit" id="splashOrbit" aria-hidden="true">
+        <span class="orbit-dot dot-en" title="EN"></span>
+        <span class="orbit-dot dot-ru" title="RU"></span>
+        <span class="orbit-dot dot-de" title="DE"></span>
+        <span class="orbit-merged-dot" aria-hidden="true"></span>
+      </div>
+
+      <!-- Self-drawing SVG Logo Mark -->
+      <div class="splash-logo-wrap">
+        <svg class="splash-draw-svg" width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect
+            class="draw-frame"
+            x="3"
+            y="3"
+            width="42"
+            height="42"
+            rx="13"
+            stroke="url(#lingoraDrawGrad)"
+            stroke-width="2.6"
+            pathLength="100"
+          />
+          <path
+            class="draw-letter"
+            d="M17 15V33H33"
+            stroke="#FFFFFF"
+            stroke-width="3"
+            stroke-linecap="round"
+            pathLength="100"
+          />
+          <path
+            class="draw-wave"
+            d="M31 24C33 26.2 33 29.8 31 32"
+            stroke="#C4B5FD"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            pathLength="100"
+          />
+          <defs>
+            <linearGradient id="lingoraDrawGrad" x1="3" y1="3" x2="45" y2="45" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A78BFA" />
+              <stop offset="1" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Letter-by-letter Lingora title -->
+        <div class="splash-wordmark" id="splashWordmark" aria-label="Lingora">
+          <span class="sw-char" style="--i:0">L</span><span class="sw-char" style="--i:1">i</span><span class="sw-char" style="--i:2">n</span><span class="sw-char" style="--i:3">g</span><span class="sw-char accent" style="--i:4">o</span><span class="sw-char accent" style="--i:5">r</span><span class="sw-char accent" style="--i:6">a</span>
+        </div>
+      </div>
+
+      <p class="splash-slogan" id="splashSlogan">Tilni jonli o‘rgan</p>
+    </div>
+
+    <button type="button" class="splash-skip-btn" id="splashSkipBtn">
+      O‘tkazib yuborish →
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Site Wrapper -->
+  <div id="siteShell" class="site-shell" aria-hidden="true">
+    <a href="#mainContent" class="skip-link">Kontentga o‘tish</a>
+    <!-- Top Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar-inner">
+        <a href="#hero" class="brand" aria-label="Lingora bosh sahifa">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="14" fill="url(#navGrad)" />
+              <path d="M17 15V33H33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M31 24C33 26.2 33 29.8 31 32" stroke="#DDD6FE" stroke-width="2.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="navGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5B21B6" />
+                  <stop offset="1" stop-color="#7C3AED" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">Lingora</span>
+        </a>
+
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Asosiy menyu">
+            <a href="#asosiy-organish" class="nav-link active" data-section="asosiy-organish">5 ta o‘rganish</a>
+            <a href="#oyinlar" class="nav-link" data-section="oyinlar">Boshlash</a>
+          </nav>
+
+          <div class="theme-switch" id="themeSwitch" role="group" aria-label="Ko‘rinish mavzusi">
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-mode="light"
+              aria-pressed="false"
+              title="Yorug‘ mavzu"
+            >
+              <span class="theme-icon" aria-hidden="true">☀️</span>
+              <span class="theme-label">Yorug‘</span>
+            </button>
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-mode="system"
+              aria-pressed="false"
+              title="Tizim mavzusi"
+            >
+              <span class="theme-icon" aria-hidden="true">🌓</span>
+              <span class="theme-label">Tizim</span>
+            </button>
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-mode="dark"
+              aria-pressed="false"
+              title="Qorong‘i mavzu"
+            >
+              <span class="theme-icon" aria-hidden="true">🌙</span>
+              <span class="theme-label">Qorong‘i</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Menyuni ochish"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer">
+        <div class="container mobile-drawer-inner">
+          <a href="#asosiy-organish" class="mobile-link">5 ta o‘rganish</a>
+          <a href="#oyinlar" class="mobile-link">Boshlash</a>
+
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- 1-Bo'lim: Hero Banner (2 ustunli) -->
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-eyebrow hero-fade-up" style="--d:0">Ingliz • Rus • Nemis</span>
+            <h1 class="hero-title hero-fade-up" style="--d:1">
+              Lingora bilan tillarni
+              <span class="hero-highlight">
+                jonli
+                <svg class="hand-underline" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+                  <path d="M3 10.5C32 4.5 86 3.5 117 8.5" stroke="#7C3AED" stroke-width="3.6" stroke-linecap="round" pathLength="100" />
+                </svg>
+              </span>
+              o‘rganing
+            </h1>
+            <p class="hero-subtitle hero-fade-up" style="--d:2">
+              Ingliz, Rus va Nemis tillarini 5 ta asosiy ko‘nikma orqali tizimli o‘zlashtiring va
+              60 soniyalik do‘stona bellashuvlarda bilimingizni sinang.
+            </p>
+            <div class="hero-cta hero-fade-up" style="--d:3">
+              <a href="#asosiy-organish" class="btn btn-primary btn-lg">O‘rganishni boshlash</a>
+              <button type="button" class="btn btn-outline btn-lg" id="heroDuelBtn">
+                Do‘stona bellashuv
+              </button>
+            </div>
+            <div class="hero-stats hero-fade-up" style="--d:4">
+              <div class="stat-pill">
+                <span class="stat-icon" aria-hidden="true">🌐</span>
+                <div>
+                  <strong>3 til</strong>
+                  <span>Ingliz, Rus, Nemis</span>
+                </div>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-icon" aria-hidden="true">🎯</span>
+                <div>
+                  <strong>5 ko‘nikma</strong>
+                  <span>Lug‘atdan gapirishgacha</span>
+                </div>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-icon" aria-hidden="true">⚡</span>
+                <div>
+                  <strong>60 soniyalik duel</strong>
+                  <span>Tezkor 1v1 bellashuv</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual hero-fade-up" style="--d:2">
+            <div class="hero-circle-bg" aria-hidden="true"></div>
+
+            <!-- Suzuvchi so'z pufaklari -->
+            <div class="word-bubble bubble-en" data-depth="14" aria-hidden="true"><span lang="en">Hello</span></div>
+            <div class="word-bubble bubble-ru" data-depth="20" aria-hidden="true"><span lang="ru">Привет</span></div>
+            <div class="word-bubble bubble-de" data-depth="16" aria-hidden="true"><span lang="de">Hallo</span></div>
+
+            <div class="phone-mockup">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-top-bar">
+                  <span class="phone-brand-mini">Lingora</span>
+                  <span class="phone-lang-chip" id="heroPhoneLang">Ingliz tili</span>
+                </div>
+
+                <div class="phone-progress-box">
+                  <div class="phone-progress-head">
+                    <span>Kunlik progress</span>
+                    <span class="phone-streak-row">
+                      <span class="streak-mini-pill" id="heroStreakPill">🔥 0 kun</span>
+                      <strong id="heroProgressPct">0%</strong>
+                    </span>
+                  </div>
+                  <div class="phone-progress-track">
+                    <div class="phone-progress-fill" id="heroProgressBar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Jonli mini-savol -->
+                <div class="hero-mini-quiz" id="heroMiniQuiz">
+                  <span class="hero-mini-eyebrow">Tezkor sinov</span>
+                  <p class="hero-mini-q" id="heroMiniQuestion">“Reliable” so‘zining ma’nosi nima?</p>
+                  <div class="hero-mini-options" id="heroMiniOptions"></div>
+                  <p class="hero-mini-feedback hidden" id="heroMiniFeedback" aria-live="polite"></p>
+                  <button type="button" class="btn btn-primary btn-full btn-sm hero-continue-btn" id="heroContinueBtn">
+                    Davom etish →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Bo'lim: 5 TA ASOSIY O'RGANISH -->
+      <section class="section section-lavender" id="asosiy-organish">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Tizimli yondashuv</span>
+            <h2 class="section-title">5 ta asosiy o‘rganish</h2>
+            <p class="section-desc">
+              Tilni tanlang va istalgan yo‘nalishni bosib interaktiv mashqni bajaring.
+            </p>
+          </div>
+
+          <div class="tabs-center">
+            <div class="language-tabs" role="tablist" aria-label="Tilni tanlang">
+              <button
+                type="button"
+                id="tab-en"
+                class="lang-tab active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="learningHubPanel"
+                tabindex="0"
+                data-lang="en"
+              >
+                Ingliz tili
+              </button>
+              <button
+                type="button"
+                id="tab-ru"
+                class="lang-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="learningHubPanel"
+                tabindex="-1"
+                data-lang="ru"
+              >
+                Rus tili
+              </button>
+              <button
+                type="button"
+                id="tab-de"
+                class="lang-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="learningHubPanel"
+                tabindex="-1"
+                data-lang="de"
+              >
+                Nemis tili
+              </button>
+            </div>
+          </div>
+
+          <div class="learning-hub" id="learningHubPanel" role="tabpanel" aria-labelledby="tab-en">
+            <div class="hub-col" id="hubLeftCol"></div>
+
+            <div class="hub-center">
+              <div class="hub-phone-card">
+                <div class="hub-phone-head">
+                  <span class="hub-lang-pill" id="hubLangPill">Ingliz tili</span>
+                  <div class="hub-xp-wrap">
+                    <span class="streak-mini-pill" id="hubStreakPill">🔥 0 kun</span>
+                    <span class="hub-xp-pill" id="hubXpPill">0 XP</span>
+                    <span class="xp-float-badge" id="xpFloatBadge" aria-hidden="true">+15 XP</span>
+                  </div>
+                </div>
+
+                <!-- 5-segmentli dumaloq progress halqasi -->
+                <div class="hub-ring-wrap">
+                  <svg class="hub-ring-svg" width="112" height="112" viewBox="0 0 120 120" aria-hidden="true">
+                    <g id="hubRingSegments" transform="rotate(-90 60 60)"></g>
+                  </svg>
+                  <div class="hub-ring-center">
+                    <strong id="hubRingCount">0/5</strong>
+                    <span>ko‘nikma</span>
+                  </div>
+                </div>
+
+                <!-- Daraja va Kunlik maqsad -->
+                <div class="hub-retention-box">
+                  <div class="hub-retention-row">
+                    <strong id="hubLevelLabel">1-daraja</strong>
+                    <span id="hubLevelXp">0 / 200 XP</span>
+                  </div>
+                  <div class="thin-track">
+                    <div class="thin-fill" id="hubLevelBar" style="width: 0%"></div>
+                  </div>
+
+                  <div class="hub-retention-row" style="margin-top:10px;">
+                    <span>Kunlik maqsad: <strong id="hubDailyGoalText">0 / 50 XP</strong></span>
+                    <div class="goal-chips" role="group" aria-label="Kunlik maqsad">
+                      <button type="button" class="goal-chip" data-goal="30">30</button>
+                      <button type="button" class="goal-chip active" data-goal="50">50</button>
+                      <button type="button" class="goal-chip" data-goal="100">100</button>
+                    </div>
+                  </div>
+                  <div class="thin-track">
+                    <div class="thin-fill goal" id="hubDailyGoalBar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <h3>Kunlik holat</h3>
+                <p class="hub-phone-sub" id="hubStatusText">
+                  5 ta ko‘nikmadan birini tanlab mashqni boshlang.
+                </p>
+                <div class="hub-progress-list" id="hubProgressList"></div>
+                <button type="button" class="btn btn-primary btn-full" id="hubQuickBtn">
+                  Tezkor mashqni ochish →
+                </button>
+                <button type="button" class="btn btn-outline btn-full hub-ach-btn" id="hubAchievementsBtn">
+                  🏆 Yutuqlar (<span id="hubAchCount">0</span>/6)
+                </button>
+              </div>
+            </div>
+
+            <div class="hub-col" id="hubRightCol"></div>
+          </div>
+
+          <!-- Mening progressim qisqacha qatori -->
+          <div class="my-progress-row" id="myProgressSummary" aria-label="Mening progressim">
+            <span class="mp-title">Mening progressim:</span>
+            <div class="mp-items">
+              <span>Jami XP: <strong id="mpTotalXp">0 XP</strong></span>
+              <span>Seriya: <strong id="mpStreak">🔥 0 kun</strong></span>
+              <span>Bajarilgan ko‘nikmalar: <strong id="mpCompleted">0 / 5</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nima uchun Lingora? -->
+      <section class="section" id="nima-uchun">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Afzalliklar</span>
+            <h2 class="section-title">Nima uchun Lingora?</h2>
+            <p class="section-desc">
+              Hech qanday ortiqcha to‘siqlarsiz, o‘zbek tilidagi tushunarli izohlar bilan kundalik til amaliyoti.
+            </p>
+          </div>
+          <div class="why-grid">
+            <article class="why-card">
+              <div class="why-icon" aria-hidden="true"></div>
+              <h3>O‘zbekcha aniq izohlar</h3>
+              <p>Har bir savol va so‘z o‘zbek tilida qisqa misol va tushuntirish bilan berilgan.</p>
+            </article>
+            <article class="why-card">
+              <div class="why-icon" aria-hidden="true">🎯</div>
+              <h3>A1–B1 darajali 5 ko‘nikma</h3>
+              <p>Lug‘at, grammatika, o‘qish, tinglash va gapirish bo‘yicha bosqichma-bosqich mashqlar.</p>
+            </article>
+            <article class="why-card">
+              <div class="why-icon" aria-hidden="true">🎙️</div>
+              <h3>Brauzerda ovozli mashqlar</h3>
+              <p>Qo‘shimcha dastur o‘rnatmasdan nutqni tinglash va talaffuzni tekshirish imkoniyati.</p>
+            </article>
+            <article class="why-card">
+              <div class="why-icon" aria-hidden="true">⚡</div>
+              <h3>60 soniyalik so‘z bellashuvi</h3>
+              <p>So‘z boyligini bot raqibga qarshi tezkor o‘yin orqali mustahkamlash.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Qo‘shimcha: qanday ishlaydi (asosiy oqimdan chetda) -->
+      <section class="section section-compact" id="qanday-ishlaydi">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Qanday ishlaydi</span>
+            <h2 class="section-title">3 oddiy qadam</h2>
+          </div>
+
+          <div class="timeline" id="timeline">
+            <div class="timeline-line" aria-hidden="true">
+              <div class="timeline-line-fill" id="timelineLineFill"></div>
+            </div>
+
+            <article class="timeline-step">
+              <div class="timeline-num">01</div>
+              <div class="timeline-card">
+                <div class="timeline-card-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                </div>
+                <div class="timeline-card-body">
+                  <h3>Tilni tanlang</h3>
+                  <p>
+                    Ingliz, Rus yoki Nemis tillaridan birini tanlang va bir zumda o‘sha tilga moslashtirilgan mashqlarga o‘ting.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-num">02</div>
+              <div class="timeline-card">
+                <div class="timeline-card-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                  </svg>
+                </div>
+                <div class="timeline-card-body">
+                  <h3>5 ta asosiy ko‘nikma bo‘yicha kunlik mashqlarni bajaring</h3>
+                  <p>
+                    Lug‘at, Grammatika, O‘qish, Tinglash va Gapirish yo‘nalishlarida qisqa va tushunarli kartochkalar bilan shug‘ullaning.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-num">03</div>
+              <div class="timeline-card">
+                <div class="timeline-card-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                </div>
+                <div class="timeline-card-body">
+                  <h3>Do‘stlar bilan qisqa bellashuvlarda bilimingizni mustahkamlang</h3>
+                  <p>
+                    60 soniyalik tezkor so‘z duellarida raqobatlashing va o‘rgangan so‘zlaringizni real vaqtda mustahkamlang.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container faq-container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Savol-javob</span>
+            <h2 class="section-title">Ko‘p beriladigan savollar</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-summary">Lingora’dan foydalanish bepulmi?</summary>
+              <p class="faq-answer">Ha, barcha mashqlar va 60 soniyalik so‘z bellashuvi hozircha to‘liq bepul ishlaydi.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">Qaysi darajalar mavjud?</summary>
+              <p class="faq-answer">Ingliz, Rus va Nemis tillari uchun A1, A2, B1 hamda Aralash darajadagi mashqlar mavjud.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">Mobil ilova qachon chiqadi?</summary>
+              <p class="faq-answer">Mobil ilova tayyorlanmoqda. Hozircha sayt barcha telefon brauzerlarida to‘liq moslashuvchan ishlaydi; yuqoridagi ro‘yxatga email qoldirishingiz mumkin.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">Natijalarim va XP qayerda saqlanadi?</summary>
+              <p class="faq-answer">Barcha XP, daraja, kunlik seriya va xatolar statistikasi faqat sizning qurilmangizdagi brauzer xotirasida (localStorage) saqlanadi.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">O‘yinlar qanday ishlaydi?</summary>
+              <p class="faq-answer">Beshtadan qisqa raundda so‘z, gap, eshitish va talaffuz mashqlarini bajarasiz. So‘z bellashuvida raqib sifatida bot qatnashadi; to‘g‘ri javoblar XP va seriya bonusi beradi.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Bo'lim: Mobil ilova banneri -->
+      <section class="app-banner-section">
+        <div class="container">
+          <div class="app-banner-card" id="appBannerCard">
+            <div class="app-banner-content">
+              <span class="app-banner-eyebrow">Mobil ilova • Tez kunda</span>
+              <h2>App Store va Google Play’da birinchilardan bo‘lib sinang</h2>
+              <p>
+                Lingora mobil ilovasi ishga tushganda xabar olish uchun elektron pochtangizni qoldiring — navbat ro‘yxatiga qo‘shilasiz.
+              </p>
+              <form class="waitlist-form" id="waitlistForm" novalidate>
+                <label class="sr-only" for="waitlistEmail">Elektron pochta</label>
+                <input
+                  type="email"
+                  id="waitlistEmail"
+                  class="waitlist-input"
+                  placeholder="email@misol.uz"
+                  required
+                />
+                <button type="submit" class="btn btn-waitlist">Navbatga yozilish</button>
+              </form>
+              <p class="waitlist-status hidden" id="waitlistStatus" role="status"></p>
+            </div>
+
+            <div class="app-banner-phones" aria-hidden="true">
+              <div class="phones-glow"></div>
+              <div class="mini-phone mini-phone-back" data-depth="10">
+                <div class="mini-phone-notch"></div>
+                <div class="mini-phone-pill">Lingora</div>
+                <div class="mini-phone-bar"></div>
+                <div class="mini-phone-bar short"></div>
+                <div class="mini-phone-chip-row">
+                  <span></span><span></span>
+                </div>
+              </div>
+              <div class="mini-phone mini-phone-front" data-depth="18">
+                <div class="mini-phone-notch"></div>
+                <div class="mini-phone-pill">Lingora</div>
+                <div class="mini-phone-card-inner">
+                  <strong>Hello</strong>
+                  <span>Salom</span>
+                </div>
+                <div class="mini-phone-row"></div>
+                <div class="mini-phone-row short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand brand-light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="14" fill="#FFFFFF" />
+                <path d="M17 15V33H33" stroke="#1E1042" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M31 24C33 26.2 33 29.8 31 32" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-name">Lingora</span>
+          </a>
+          <p class="footer-desc">
+            Ingliz, Rus va Nemis tillarini 5 ta asosiy ko‘nikma va do‘stona bellashuvlar orqali o‘rganish platformasi.
+          </p>
+          <div class="footer-socials" aria-label="Ijtimoiy tarmoqlar">
+            <button type="button" class="social-link" data-social="telegram" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <button type="button" class="social-link" data-social="instagram" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </button>
+            <button type="button" class="social-link" data-social="youtube" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tillar</h4>
+          <ul>
+            <li><a href="#asosiy-organish" data-footer-lang="en">Ingliz tili</a></li>
+            <li><a href="#asosiy-organish" data-footer-lang="ru">Rus tili</a></li>
+            <li><a href="#asosiy-organish" data-footer-lang="de">Nemis tili</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bo‘limlar</h4>
+          <ul>
+            <li><a href="#asosiy-organish">5 ta o‘rganish</a></li>
+            <li><a href="#qanday-ishlaydi">Qanday ishlaydi</a></li>
+            <li><a href="#oyinlar">Boshlash</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Animatsiya</h4>
+          <button type="button" class="replay-splash-btn" id="replaySplashBtn">
+            Kirish animatsiyasini qayta ko‘rish
+          </button>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Lingora. Barcha huquqlar himoyalangan.</span>
+        <span>Ingliz • Rus • Nemis</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ichki sahifa: O'yinlar va amaliy mashqlar (yangi tab emas, shu sayt ichida) -->
+  <section class="ops-view hidden" id="oyinlar" aria-label="O‘yinlar va amaliy mashqlar">
+    <div class="ops-scroll" id="opsScroll">
+      <header class="ops-header">
+        <div class="container ops-header-inner">
+          <a href="#hero" class="brand brand-light ops-brand" id="opsHomeLink" aria-label="Lingora bosh sahifasi">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="14" fill="#FFFFFF" />
+                <path d="M17 15V33H33" stroke="#1E1042" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M31 24C33 26.2 33 29.8 31 32" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-name">Lingora</span>
+          </a>
+
+          <div class="ops-header-actions">
+            <div class="ops-langs" role="group" aria-label="Til tanlash">
+              <button type="button" class="ops-lang-btn active" data-ops-lang="en" aria-pressed="true">Ingliz tili</button>
+              <button type="button" class="ops-lang-btn" data-ops-lang="ru" aria-pressed="false">Rus tili</button>
+              <button type="button" class="ops-lang-btn" data-ops-lang="de" aria-pressed="false">Nemis tili</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm ops-close-btn" id="opsCloseBtn">← Bosh sahifa</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="container ops-main">
+        <div class="ops-intro">
+          <span class="section-eyebrow">Lingora • Amaliyot markazi</span>
+          <h2 class="section-title">O‘yinlar va mashqlar</h2>
+          <p class="section-desc">
+            O‘yinlar, lug‘at, grammatika, o‘qish, tinglash, gapirish va yozish — barchasi shu sahifada. Boshqa sahifaga o‘tmasdan mashqni tanlang.
+          </p>
+        </div>
+
+        <div class="ops-layout">
+          <aside class="ops-nav" role="tablist" aria-label="Amaliyot bo‘limlari">
+            <button type="button" class="ops-tab active" data-ops-tab="games" role="tab" aria-selected="true" aria-controls="opsGamesPanel">🎮 Boshlash</button>
+            <button type="button" class="ops-tab" data-ops-tab="vocabulary" role="tab" aria-selected="false" aria-controls="opsPracticePanel">📚 Lug‘at</button>
+            <button type="button" class="ops-tab" data-ops-tab="grammar" role="tab" aria-selected="false" aria-controls="opsPracticePanel">🧠 Grammatika</button>
+            <button type="button" class="ops-tab" data-ops-tab="reading" role="tab" aria-selected="false" aria-controls="opsPracticePanel">📖 O‘qish</button>
+            <button type="button" class="ops-tab" data-ops-tab="listening" role="tab" aria-selected="false" aria-controls="opsPracticePanel">🎧 Tinglash</button>
+            <button type="button" class="ops-tab" data-ops-tab="speaking" role="tab" aria-selected="false" aria-controls="opsPracticePanel">🎙️ Gapirish</button>
+            <button type="button" class="ops-tab" data-ops-tab="writing" role="tab" aria-selected="false" aria-controls="opsPracticePanel">✍️ Yozish</button>
+          </aside>
+
+          <div class="ops-content">
+            <div id="opsGamesPanel" class="ops-panel" role="tabpanel">
+<div class="container">
+          <div class="duel-header">
+            <div>
+              <span class="section-eyebrow">5 xil o‘yin • har kuni mashq</span>
+              <h2 class="section-title">O‘yinlar markazi</h2>
+              <p class="section-desc">
+                So‘z boyligini, grammatikani, tinglash va gapirishni mustahkamlaydigan besh qisqa o‘yin. 60 soniyalik bellashuv ham shu yerda.
+              </p>
+            </div>
+            <div class="duel-header-controls">
+              <button type="button" class="btn btn-outline btn-sm" id="duelSoundToggle" aria-pressed="false">
+                🔇 Ovoz: O‘chiq
+              </button>
+              <button type="button" class="btn btn-outline" id="inviteFriendBtn">
+                Havolani ulashish
+              </button>
+            </div>
+          </div>
+
+      <!-- O‘yin tanlash -->
+      <div class="games-toolbar">
+        <div class="games-tabs" role="tablist" aria-label="O‘yin turlari">
+          <button type="button" class="game-tab active" data-game="duel" role="tab" aria-selected="true">⚡ So‘z bellashuvi</button>
+          <button type="button" class="game-tab" data-game="anagram" role="tab" aria-selected="false">🔤 Harflardan so‘z</button>
+          <button type="button" class="game-tab" data-game="sentence" role="tab" aria-selected="false">🧩 Gapni tuz</button>
+          <button type="button" class="game-tab" data-game="listening" role="tab" aria-selected="false">🎧 Eshitib tanla</button>
+          <button type="button" class="game-tab" data-game="speaking" role="tab" aria-selected="false">🎙️ Talaffuz sinovi</button>
+        </div>
+        <div class="game-levels" role="group" aria-label="O‘yin darajasi">
+          <button type="button" class="game-level-chip" data-game-level="A1">A1</button>
+          <button type="button" class="game-level-chip" data-game-level="A2">A2</button>
+          <button type="button" class="game-level-chip" data-game-level="B1">B1</button>
+          <button type="button" class="game-level-chip active" data-game-level="Aralash">Aralash</button>
+        </div>
+      </div>
+
+      <div id="gamePanel" class="game-panel hidden" aria-live="polite"></div>
+
+          <div class="duel-layout" id="duelLayout">
+            <div class="duel-arena-card">
+              <div class="duel-scoreboard">
+                <div class="fighter">
+                  <div class="fighter-meta">
+                    <span class="avatar-circle avatar-you">S</span>
+                    <div>
+                      <strong>Siz</strong>
+                      <span class="fighter-sub" id="duelLangBadge">Ingliz tili</span>
+                    </div>
+                  </div>
+                  <div class="fighter-score" id="playerScore">0</div>
+                </div>
+
+                <div class="duel-timer-box">
+                  <span class="timer-label">VAQT</span>
+                  <div class="timer-value" id="duelTimer">60s</div>
+                </div>
+
+                <div class="fighter">
+                  <div class="fighter-score" id="opponentScore">0</div>
+                  <div class="fighter-meta right">
+                    <div>
+                      <strong id="opponentName">Oliver (Bot)</strong>
+                      <span class="fighter-sub">Bot raqib</span>
+                    </div>
+                    <span class="avatar-circle avatar-opp">B</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="duel-progress-bars">
+                <div class="duel-bar-track">
+                  <div class="duel-bar-you" id="playerBar" style="width: 0%"></div>
+                </div>
+                <div class="duel-bar-track">
+                  <div class="duel-bar-opp" id="opponentBar" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="duel-stage" id="duelIdleView">
+                <div class="duel-intro-box">
+                  <span class="duel-mode-pill">60 soniyalik tezkor bellashuv</span>
+                  <h3>Bellashuvga tayyormisiz?</h3>
+                  <p>
+                    Har bir to‘g‘ri tarjima <strong>+20 XP</strong>, ketma-ket seriya esa qo‘shimcha ball beradi.
+                  </p>
+                  <div class="level-chips duel-level-chips" role="group" aria-label="Duel darajasi">
+                    <button type="button" class="level-chip" data-duel-level="A1">A1</button>
+                    <button type="button" class="level-chip" data-duel-level="A2">A2</button>
+                    <button type="button" class="level-chip" data-duel-level="B1">B1</button>
+                    <button type="button" class="level-chip active" data-duel-level="Aralash">Aralash</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-lg" id="startDuelBtn">
+                    Bellashuvni boshlash →
+                  </button>
+                </div>
+              </div>
+
+              <div class="duel-stage hidden" id="duelCountdownView">
+                <div class="duel-countdown-num" id="duelCountdownNum" aria-live="assertive">3</div>
+                <p class="duel-prompt-sub" style="text-align:center; margin:0;">Tayyorlaning...</p>
+              </div>
+
+              <div class="duel-stage hidden" id="duelActiveView">
+                <div class="duel-question-meta">
+                  <span id="duelQuestionNum">1-savol</span>
+                  <span class="duel-loading-hint hidden" id="duelLoadingHint">Keyingi savol...</span>
+                  <span class="streak-pill" id="duelStreak">🔥 Seriya: 0</span>
+                </div>
+                <div class="duel-word" id="duelPromptWord">Reliable</div>
+                <p class="duel-prompt-sub">To‘g‘ri o‘zbekcha tarjimasini tanlang (1–4 tugmalar):</p>
+                <div class="duel-options" id="duelOptions"></div>
+              </div>
+
+              <div class="duel-stage hidden" id="duelResultView">
+                <div class="duel-result-box" id="duelResultBox">
+                  <span class="result-badge" id="duelResultBadge">G‘alaba!</span>
+                  <h3 id="duelResultTitle">Ajoyib natija!</h3>
+                  <p id="duelResultSummary"></p>
+                  <div class="duel-review-box hidden" id="duelReviewBox"></div>
+                  <div class="result-actions">
+                    <button type="button" class="btn btn-outline hidden" id="duelRetryMissedBtn">
+                      Xatolarni mashq qilish
+                    </button>
+                    <button type="button" class="btn btn-primary" id="rematchDuelBtn">
+                      Qayta bellashish
+                    </button>
+                    <button type="button" class="btn btn-outline" id="shareResultBtn">
+                      Natijani ulashish
+                    </button>
+                    <button type="button" class="btn btn-outline" id="copyResultInviteBtn">
+                      Havolani ulashish
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="leaderboard-card">
+              <div class="leaderboard-header">
+                <div>
+                  <h3>Haftalik reyting</h3>
+                  <span class="lb-sample-note">Namuna • har 10 soniyada yangilanadi</span>
+                </div>
+                <span class="lb-period">
+                  <span class="lb-live-dot" aria-hidden="true"></span>
+                  Jonli XP
+                </span>
+              </div>
+              <ul class="leaderboard-list" id="leaderboardList">
+                <!-- JS orqali dinamik saralanadi -->
+              </ul>
+            </aside>
+          </div>
+        </div>
+            </div>
+
+            <div id="opsPracticePanel" class="ops-panel hidden" role="tabpanel">
+              <div class="ops-practice-head">
+                <span class="modal-eyebrow" id="opsPracticeLangLabel">Ingliz tili • Lug‘at</span>
+                <h3 id="opsPracticeTitle">Lug‘at — amaliy mashq</h3>
+              </div>
+              <div id="opsPracticeBody" class="ops-practice-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Sahifa tepasiga qaytish">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Modal: Interaktiv mashq -->
+  <div class="modal-backdrop hidden" id="practiceModal" role="dialog" aria-modal="true" aria-labelledby="practiceModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="practiceModalLangLabel">Ingliz tili • Lug‘at</span>
+          <h3 id="practiceModalTitle">Interaktiv mashq</h3>
+        </div>
+        <button type="button" class="modal-close" id="closePracticeModal" aria-label="Yopish">✕</button>
+      </div>
+      <div id="practiceModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Yutuqlar -->
+  <div class="modal-backdrop hidden" id="achievementsModal" role="dialog" aria-modal="true" aria-labelledby="achievementsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Lingora • Shaxsiy yutuqlar</span>
+          <h3 id="achievementsModalTitle">Yutuqlar (0/6)</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeAchievementsModal" aria-label="Yopish">✕</button>
+      </div>
+      <div id="achievementsList" class="ach-grid"></div>
+    </div>
+  </div>
+
+  <!-- Klassik bundle: file:// orqali ochilganda ham, serverda ham ishlaydi.
+       ES modullari file:// da CORS tufayli bloklanib, splash ekranini qotirib qo‘yardi. -->
+  <script>
+    // Sug‘urta: agar app.js yuklanmasa ham sahifa kirish ekranida qolib ketmasin.
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var overlay = document.getElementById('splashOverlay');
+        if (overlay && !overlay.classList.contains('done')) {
+          overlay.classList.add('done');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('splash-locked');
+          document.body.classList.add('site-revealed');
+          var shell = document.getElementById('siteShell');
+          if (shell) shell.setAttribute('aria-hidden', 'false');
+        }
+      }, 4000);
+    });
+  </script>
+  <script src="app.js" defer></script>
+</body>
+</html>
